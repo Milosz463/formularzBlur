@@ -1,0 +1,43 @@
+<div class="container">
+<form (ngSubmit)="zatwierdz()" class="row">
+  <div class="col-7">
+  <h2>Wprowadzenie danych do paszportu</h2>
+  <label for="numer">Numer:</label>
+  <input (blur)="zmianaZdjecia()" [(ngModel)]="numerPaszportu" name="numer" class="form-control" type="text" id="numer">
+  <label for="imie">Imie:</label>
+  <input [(ngModel)]="imie" class="form-control" name="imie" type="text" id="imie">
+  <label for="nazwisko">Nazwisko:</label>
+  <input [(ngModel)]="nazwisko" class="form-control" name="nazwisko" type="text" id="nazwisko">
+
+  <div>
+    <h3>Kolor oczu</h3>
+    <div class="form-check form-check-inline">
+    <input checked [(ngModel)]="kolor" type="radio" class="form-check-input" id="niebieskie" name="kolor" value="niebieskie">
+    <label for="niebieskie">niebieskie</label>
+    </div>
+    <div class="form-check">
+    <input [(ngModel)]="kolor" type="radio" class="form-check-input" id="zielone" name="kolor" value="zielone">
+    <label for="zielone">zielone</label>
+    </div>
+    <div class="form-check">
+    <input [(ngModel)]="kolor" type="radio" class="form-check-input" id="piwne" name="kolor" value="piwne">
+    <label for="piwne">piwne</label>
+    </div>
+    <div class="form-switch">
+  <input (click)="zatwierdzZgode()" class="form-check-input" type="checkbox" id="zgoda">
+  <label class="form-check-label" for="zgoda">Zgoda na przetwarzanie danych osobowych</label>
+  <p>{{komnikat}}</p>
+  </div>
+  </div>
+  </div>
+  <div class="col-5">
+    <div>
+    <img height="180" [src]="zdjecieUrl" alt="zdjecie">
+    <img height="180" [src]="odciskUrl" alt="zdj2">
+    </div>
+    <br>
+    <button [disabled]="!zgoda"  class="btn btn-primary w-75">OK</button>
+    <p>{{zatwierdzenie}}</p>
+  </div>
+</form>
+</div>
